@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Night in Dracula's Castle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Pirata+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+<meta property="og:title" content="A Night in Dracula's Castle">
+<meta property="og:description" content="You are invited to a vampire pajama party...">
+<meta property="og:image" content="https://junwickmode.github.io/draculas-castle/art/preview.jpg">
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+  <!-- 1. CASTLE DOORS -->
+<section class="room active" id="doors">
+  <h1>A NIGHT IN DRACULA'S CASTLE</h1>
+  <p>A VAMPIRE PAJAMA PARTY</p>
+  <button class="gate" data-go="hall" aria-label="Open the castle doors">
+    <span class="door left"></span>
+    <span class="door right"></span>
+  </button>
+  <p>Knock, if you dare!</p>
+  <a class="lang" href ="es.html">Español</a>
+</section>
+
+  <!-- 2. MAIN HALL -->
+  <section class="room" id="hall">
+    <h2>The Main Hall</h2>
+    <p>You've made it. Dracula is out for the night. Shall we explore?</p>
+    <p>
+      <strong>On Saturday, February 6th, 2027</strong><br>
+      Doors unlock just before sundown, 5 PM<br>
+      Dracula will return around 11:30 PM 
+    </p>
+    <button data-go="dining">Dracula left a meal for us...</button>
+    </section>
+
+<!-- 3.DINNING HALL -->
+ <section class="room" id="dining">
+    <header class="table-top">
+    <h2>Dracula's Dining Hall</h2>
+    <p>Don't worry, no one is on the menu... Come hungry!</p>
+ </header>
+
+<div class="table">
+  <div class="dish">
+    <img class="plate" src="art/bossam.png" alt="">
+    <div class="label"><h3>BOSSAM</h3><p>Warm, tender pork braised in a concoction of brown sugar and doenjang! Wrapped in crispy lettuce served with spicy radish kimchi, ssamjang, and jalapenos!</p></div>
+  </div>
+
+  <div class="dish">
+    <img class="plate" src="art/soba.png" alt="">
+    <div class="label"><h3>SPOOKY SOBA NOODLES</h3><p>Nutty and soft buckwheat noodles served under a clean and savoury broth. Be sure to check out the tofu, konnyaku, and onion toppings!</p></div>
+  </div>
+
+  <div class="dish">
+    <img class="plate" src="art/kimbap.png" alt="">
+    <div class="label"><h3>KILLER KIMBAP</h3><p>Enjoy the gorgeous combination of various vegetables wrapped in a glossy coat of sesame oil-brushed seaweed!</p></div>
+  </div>
+
+  <div class="dish centered">
+    <div class="label"><h3>SIDES</h3><p>Braised vegetables, pickles, charcuterie boards, oh my!</p></div>
+  </div>
+
+  <div class="dish centered">
+    <div class="label"><h3>DESSERTS</h3><p>A surprise...</p></div>
+  </div>
+</div>
+<button data-go="bedroom">To the bedroom!</button>
+</section>
+
+<section class="room" id="bedroom">
+    <h2>Jonathan Harker's Bedroom</h2>
+    <p>Dear Mina,</p>
+    <p>
+        My host has insisted on me wearing <strong> gothic pajamas</strong> for my stay. 
+        He has not specified what I should wear, only that it should be sleepwear fit for either a vampire, hunter, or speaker.
+        I doubt the Count will mind if I should wear simply comfortable black clothing, but perhaps he would enjoy some effort.
+        He has taken my shoes at the door and has given me socks for comfort.
+        While I have not seen him since last night, he mentioned games in the library and a film to end the night.
+    </p>
+    <p>I may never leave...and at this point, I'm entirely unsure if I actually want to.<br>Yours, <br> Jonathan</p>
+
+<details class="wardrobe">
+  <summary>Open the wardrobe!</summary>
+
+  <div class="tabs">
+    <button data-look="vampire">Vampire</button>
+    <button data-look="hunter">Hunter</button>
+    <button data-look="speaker">Speaker</button>
+  </div>
+
+  <div class="deck"><img id="card" src="" alt=""></div>
+
+  <div class="arrows">
+    <button id="prev" aria-label="Previous outfit">←</button>
+    <span id="count"></span>
+    <button id="next" aria-label="Next outfit">→</button>
+  </div>
+
+  <p id="look-text"></p>
+  <p>If you don't have anything like this, comfortable black clothes are perfect!</p>
+</details>
+
+
+
+    <button data-go="crypt">To the crypt if you dare...</button>
+</section>
+
+<!--5. THE CRYPT-->
+<section class="room" id="crypt">
+    <h2>The Crypt</h2>
+    <p>What's in here? Could it be the sleeping soldier?</p>
+    <a class="rsvp" href="https://forms.gle/rXoqQhW3behRc8mj7">Let me in!</a>
+</section>
+
+<audio id="music" src="audio/music.mp3" loop preload="auto"></audio>
+<audio id="creak" src="audio/door.mp3" preload="auto"></audio>
+<button id="sound" aria-label="Music on or off" hidden>♪</button>
+<div id="glow"></div>
+<script src="script.js"></script>
+</body>
+</html>

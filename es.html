@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Night in Dracula's Castle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Pirata+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+<meta property="og:title" content="A Night in Dracula's Castle">
+<meta property="og:description" content="You are invited to a vampire pajama party...">
+<meta property="og:image" content="https://junwickmode.github.io/draculas-castle/art/preview.jpg">
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+  <!-- 1. CASTLE DOORS -->
+<section class="room active" id="doors">
+  <h1>UNA NOCHE EN EL CASTILLO DE DRACULA</h1>
+  <p>UNA FIESTA DE PIJAMAS VAMPÍRICA</p>
+  <button class="gate" data-go="hall" aria-label="Open the castle doors">
+    <span class="door left"></span>
+    <span class="door right"></span>
+  </button>
+  <p>¡Tocá, si te atrevés!</p>
+  <a class="lang" href="index.html">English</a>
+</section>
+
+  <!-- 2. MAIN HALL -->
+  <section class="room" id="hall">
+    <h2>El Gran Salón</h2>
+    <p>Lo lograste. Drácula salió esta noche. ¿Exploramos?</p>
+    <p>
+      <strong>Sábado 6 de febrero de 2027</strong><br>
+      Las puertas se abren poco antes del anochecer, a las 5 p. m.<br>
+    Drácula regresará alrededor de las 11:30 p. m.
+    </p>
+    <button data-go="dining">Drácula nos dejó la cena...</button>
+    </section>
+
+<!-- 3.DINNING HALL -->
+ <section class="room" id="dining">
+    <header class="table-top">
+    <h2>El Comedor de Drácula</h2>
+    <p>Tranquila, nadie está en el menú... ¡Vení con hambre!</p>
+ </header>
+
+<div class="table">
+  <div class="dish">
+    <img class="plate" src="art/bossam.png" alt="">
+    <div class="label"><h3>BOSSAM</h3><p>Cerdo tierno y calientito, cocinado a fuego lento con azúcar morena y doenjang (pasta de soya). Se envuelve en lechuga crujiente con kimchi picante de rábano, ssamjang y jalapeños.</p></div>
+  </div>
+
+  <div class="dish">
+    <img class="plate" src="art/soba.png" alt="">
+    <div class="label"><h3>SOBA ESPELUZNANTE</h3><p>Fideos suaves de trigo sarraceno en un caldo ligero y sabroso. ¡No te perdás el tofu, el konnyaku y la cebolla!</p></div>
+  </div>
+
+  <div class="dish">
+    <img class="plate" src="art/kimbap.png" alt="">
+    <div class="label"><h3>KIMBAP MORTAL</h3><p>Arroz y verduras de muchos colores, envueltos en alga brillante con aceite de ajonjolí.</p></div>
+  </div>
+
+  <div class="dish centered">
+    <div class="label"><h3>ACOMPAÑAMIENTOS</h3><p>Verduras guisadas, encurtidos y tablas de quesos y embutidos. ¡Ay, qué delicia!</p></div>
+  </div>
+
+  <div class="dish centered">
+    <div class="label"><h3>POSTRES</h3><p>Una sorpresa...</p></div>
+  </div>
+</div>
+<button data-go="bedroom">¡Al dormitorio!</button>
+</section>
+
+<section class="room" id="bedroom">
+    <h2>El Dormitorio de Jonathan Harker</h2>
+    <p>Querida Mina:</p>
+    <p>
+        Mi anfitrión ha insistido en que use <strong>pijama gótica</strong> durante mi estancia.
+    No ha especificado cuál, solo que debe ser digna de un vampiro, cazador, o narrador.
+    Dudo que al Conde le moleste si visto simplemente ropa negra y cómoda, pero quizás aprecie un poco de esfuerzo.
+    Me ha quitado los zapatos en la puerta y me ha dado calcetines para mi comodidad.
+    Aunque no lo he visto desde anoche, mencionó juegos en la biblioteca y una película para terminar la velada.
+    </p>
+    <p>Puede que nunca me vaya... y, a estas alturas, no estoy del todo seguro de querer hacerlo.<br>Tuyo,<br>Jonathan</p>
+
+<details class="wardrobe">
+  <summary>¡Abrí el ropero!</summary>
+
+  <div class="tabs">
+    <button data-look="vampire">Vampiro</button>
+    <button data-look="hunter">Cazador</button>
+    <button data-look="speaker">Narrador</button>
+  </div>
+
+  <div class="deck"><img id="card" src="" alt=""></div>
+
+  <div class="arrows">
+    <button id="prev" aria-label="Atuendo anterior">←</button>
+    <span id="count"></span>
+    <button id="next" aria-label="Atuendo siguiente">→</button>
+  </div>
+
+  <p id="look-text"></p>
+  <p>Si no tenés nada parecido, ¡la ropa negra y cómoda es perfecta!</p>
+</details>
+
+
+
+    <button data-go="crypt">A la cripta, si te atrevés...</button>
+</section>
+
+<!--5. THE CRYPT-->
+<section class="room" id="crypt">
+    <h2>La Cripta</h2>
+    <p>¿Qué habrá aquí? ¿Será el soldado durmiente?</p>
+    <a class="rsvp" href="https://forms.gle/rXoqQhW3behRc8mj7">Let me in!</a>
+</section>
+
+<audio id="music" src="audio/music.mp3" loop preload="auto"></audio>
+<audio id="creak" src="audio/door.mp3" preload="auto"></audio>
+<button id="sound" aria-label="Music on or off" hidden>♪</button>
+<div id="glow"></div>
+<script src="script.js"></script>
+</body>
+</html>
