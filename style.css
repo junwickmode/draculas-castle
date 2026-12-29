@@ -140,3 +140,12 @@ img.plate {
 
 #sound { position: fixed; top: 12px; right: 12px; z-index: 11; width: 48px; height: 48px; padding: 0; border-radius: 50%; }
 #sound.off { opacity: .5; text-decoration: line-through; }
+
+/* Bigger food */
+.table { max-width: 680px; }
+.dish { grid-template-columns: 1.35fr 1fr; }
+.dish:nth-child(even):not(.centered) { grid-template-columns: 1fr 1.35fr; }
+
+@media (max-width: 480px) {
+  .label h3 { font-size: 17px; }
+}
